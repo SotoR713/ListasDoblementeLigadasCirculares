@@ -4,7 +4,13 @@
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Hello, World!");
+            Lista lista = new Lista();
+
+            lista.Agregar("A");
+            lista.Agregar("B");
+            lista.Agregar("C");
+            lista.Agregar("D");
+            Console.WriteLine(lista.Imprimir());
         }
     }
 }

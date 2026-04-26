@@ -1,7 +1,7 @@
 ﻿using System.Security.Cryptography.X509Certificates;
 using System.Text;
 
-namespace ListasSimplementeLigadas
+namespace ListasDoblementeLigadasCirculares
 {
     internal class Lista
     {
@@ -24,15 +24,27 @@ namespace ListasSimplementeLigadas
 
         public void Agregar(string valor)
         {
+
+            if (EstaVacia())
+            {
+                Nodo nodoSegundo = new Nodo(nodoInicial, valor, nodoInicial);
+                nodoInicial.Anterior = nodoSegundo;
+                nodoInicial.Siguiente = nodoSegundo;
+
+                return;
+
+            }
+
             Nodo nodoActual = nodoInicial;
-            while (nodoActual.Siguiente != null)
+            while (nodoActual.Siguiente != nodoInicial)
             {
                 nodoActual = nodoActual.Siguiente;
             }
 
-            Nodo nodoNuevo = new Nodo(valor);
+            Nodo nodoNuevo = new Nodo(nodoActual, valor, nodoInicial);
 
             nodoActual.Siguiente = nodoNuevo;
+            nodoInicial.Anterior = nodoNuevo;
         }
 
         public Nodo? Buscar(string valor)
@@ -64,7 +76,7 @@ namespace ListasSimplementeLigadas
             }
             StringBuilder resultado = new StringBuilder();
             Nodo nodoActual = nodoInicial;
-            while (nodoActual.Siguiente != null)
+            while (nodoActual.Siguiente != nodoInicial)
             {
                 nodoActual = nodoActual.Siguiente;
                 resultado.Append(nodoActual.Valor + " ");
