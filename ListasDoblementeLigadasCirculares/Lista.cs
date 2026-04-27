@@ -5,11 +5,9 @@ namespace ListasDoblementeLigadasCirculares
     internal class Lista
     {
         private Nodo nodoInicial;
-        private Nodo nodoActual;
         public Lista()
         {
             nodoInicial = new Nodo();
-            nodoActual = nodoInicial;
         }
 
         private bool EstaVacia()
@@ -17,9 +15,10 @@ namespace ListasDoblementeLigadasCirculares
             return nodoInicial.Siguiente == null;
         }
 
-        private void Vaciar()
+        public void Vaciar()
         {
             nodoInicial.Siguiente = null;
+            nodoInicial.Anterior = null;
         }
 
 
@@ -49,7 +48,7 @@ namespace ListasDoblementeLigadasCirculares
             nodoInicial.Anterior = nodoNuevo;
         }
 
-    
+
         public Nodo? Buscar(string valor)
 
         {
@@ -59,7 +58,7 @@ namespace ListasDoblementeLigadasCirculares
             }
 
             Nodo nodoActual = nodoInicial;
-            while (nodoActual.Siguiente != null)
+            while (nodoActual.Siguiente != nodoInicial)
             {
                 nodoActual = nodoActual.Siguiente;
 
@@ -115,7 +114,7 @@ namespace ListasDoblementeLigadasCirculares
             }
 
             Nodo nodoActual = nodoInicial;
-            while (nodoActual.Siguiente != null)
+            while (nodoActual.Siguiente != nodoInicial)
             {
                 nodoActual = nodoActual.Siguiente;
 
