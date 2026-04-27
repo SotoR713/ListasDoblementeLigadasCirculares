@@ -9,6 +9,7 @@
             lista.Agregar("A");
             lista.Agregar("B");
             lista.Agregar("C");
+            lista.Eliminar("B");
             lista.Agregar("D");
             Console.WriteLine(lista.Imprimir());
         }

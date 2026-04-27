@@ -1,15 +1,15 @@
-﻿using System.Security.Cryptography.X509Certificates;
-using System.Text;
+﻿using System.Text;
 
 namespace ListasDoblementeLigadasCirculares
 {
     internal class Lista
     {
         private Nodo nodoInicial;
-
+        private Nodo nodoActual;
         public Lista()
         {
             nodoInicial = new Nodo();
+            nodoActual = nodoInicial;
         }
 
         private bool EstaVacia()
@@ -21,6 +21,8 @@ namespace ListasDoblementeLigadasCirculares
         {
             nodoInicial.Siguiente = null;
         }
+
+
 
         public void Agregar(string valor)
         {
@@ -47,6 +49,7 @@ namespace ListasDoblementeLigadasCirculares
             nodoInicial.Anterior = nodoNuevo;
         }
 
+    
         public Nodo? Buscar(string valor)
 
         {
@@ -91,10 +94,11 @@ namespace ListasDoblementeLigadasCirculares
                 return;
             }
             Nodo nodoActual = nodoInicial;
-            while (nodoActual.Siguiente != null)
+            while (nodoActual.Siguiente != nodoInicial)
             {
                 if (nodoActual.Siguiente.Valor == valor)
                 {
+                    nodoActual.Siguiente.Siguiente.Anterior = nodoActual;
                     nodoActual.Siguiente = nodoActual.Siguiente.Siguiente;
                     return;
                 }
